@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/xHaMMaDy/nash-rnaseq-nextflow/main/nextflow_schema.json",
+  "title": "nash-rnaseq-nextflow parameters",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "string",
+      "format": "file-path",
+      "description": "CSV samplesheet with sample, condition, fastq_1, and fastq_2 columns"
+    },
+    "fasta": {
+      "type": "string",
+      "format": "file-path",
+      "description": "Reference genome FASTA"
+    },
+    "gtf": {
+      "type": "string",
+      "format": "file-path",
+      "description": "Gene annotation GTF matching the FASTA"
+    },
+    "outdir": {
+      "type": "string",
+      "default": "results"
+    },
+    "control": {
+      "type": "string",
+      "default": "Normal"
+    },
+    "case": {
+      "type": "string",
+      "default": "NASH"
+    },
+    "strandedness": {
+      "type": "integer",
+      "enum": [0, 1, 2],
+      "default": 0,
+      "description": "featureCounts mode: 0 unstranded, 1 forward, 2 reverse"
+    },
+    "min_read_length": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 30
+    },
+    "min_count": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    }
+  },
+  "required": ["input", "fasta", "gtf"]
+}
