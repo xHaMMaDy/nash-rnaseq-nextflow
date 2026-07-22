@@ -1,0 +1,36 @@
+.nextflow*
+.cache/
+work/
+results/
+results-*/
+samplesheet.recovered.csv
+
+# Generated deterministic test fixture
+tests/data/
+
+# Large bioinformatics files must never be committed
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.sra
+*.ht2
+*.ht2l
+*.fa
+*.fasta
+*.fna
+*.gtf
+*.gff
+*.gff3
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
